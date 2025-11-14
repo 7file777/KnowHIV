@@ -1,0 +1,86 @@
+----HOME----
+
+
+import { Button } from "./ui/button";
+import { Shield, Heart, Users, Info } from "lucide-react";
+
+export function Home() {
+  const scrollToAbout = () => {
+    const element = document.getElementById("about");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const features = [
+    {
+      icon: Info,
+      title: "Learn",
+      description: "Get accurate information about HIV and AIDS",
+    },
+    {
+      icon: Shield,
+      title: "Protect",
+      description: "Understand prevention methods and safe practices",
+    },
+    {
+      icon: Heart,
+      title: "Support",
+      description: "Access resources and community support",
+    },
+    {
+      icon: Users,
+      title: "Connect",
+      description: "Find testing centers and healthcare providers",
+    },
+  ];
+
+  return (
+    <section id="home" className="pt-32 pb-20 px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Hero Section */}
+        <div className="text-center mb-20">
+          <h1 className="text-[#1A1A1A] mb-6">
+            KnowHIV – Learn. Protect. Prevent.
+          </h1>
+          <p className="text-[#1A1A1A] opacity-70 max-w-2xl mx-auto mb-8">
+            Your trusted source for HIV awareness and education in the Philippines. 
+            Knowledge is power in prevention and care.
+          </p>
+          <Button
+            onClick={scrollToAbout}
+            className="bg-[#E63946] hover:bg-[#d32f3d] text-white rounded-full px-8 py-6 shadow-md"
+          >
+            Learn More
+          </Button>
+        </div>
+
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm text-center hover:shadow-md transition-shadow"
+            >
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-[#E63946]/10 rounded-full mb-4">
+                <feature.icon className="w-6 h-6 text-[#E63946]" />
+              </div>
+              <h3 className="text-[#1A1A1A] mb-2">{feature.title}</h3>
+              <p className="text-[#1A1A1A] opacity-70">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Call to Action */}
+        <div className="mt-16 bg-gray-50 p-8 rounded-lg text-center">
+          <h2 className="text-[#1A1A1A] mb-3">Why HIV Awareness Matters</h2>
+          <p className="text-[#1A1A1A] opacity-70 max-w-3xl mx-auto">
+            Early detection and proper treatment can help people with HIV live long, healthy lives. 
+            Regular testing, prevention education, and community support are essential in stopping the spread of HIV. 
+            Together, we can create a more informed and compassionate Philippines.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
